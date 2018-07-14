@@ -146,6 +146,8 @@ This _result_ variable will be set to `true`.
 
 * `~` (concatenation)
 
+For example:
+
 ```go
 data := map[string]interface{}{
     "firstName": "Arthur",
@@ -161,6 +163,8 @@ This _result_ variable will be set to `Arthur Dent`.
 
 * `in` (contain)
 * `not in` (does not contain)
+
+For example:
 
 ```go
 struct User {
@@ -184,22 +188,7 @@ This _result_ variable will be set to `true`.
 
 * `..` (range)
 
-For example::
-
-    class User
-    {
-        public $age;
-    }
-
-    $user = new User();
-    $user->age = 34;
-
-    $expressionLanguage->evaluate(
-        'user.age in 18..45',
-        array(
-            'user' => $user,
-        )
-    );
+For example:
 
 ```go
 struct User {
