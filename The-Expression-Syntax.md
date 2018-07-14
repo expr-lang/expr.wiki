@@ -96,7 +96,7 @@ result, err := expr.Eval("life + universe + everything", data)
 
 This _result_ variable will be set to `42`.
 
-> Note what result will be `float64` as all binary operators what works with number cast to `float64` automatically. 
+> Note what result will be `float64` as all binary operators what works with numbers cast to `float64` automatically. 
 
 ### Bitwise Operators
 
@@ -164,11 +164,11 @@ This _result_ variable will be set to `Arthur Dent`.
 
 ```go
 struct User {
-    Group []string
+    Group string
 }
 
 user := User{
-    Group: []string{"human_resources"},
+    Group: "human_resources",
 }
 
 data := map[string]interface{}{
