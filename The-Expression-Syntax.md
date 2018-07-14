@@ -1,5 +1,3 @@
-# The Expression Syntax
-
 The Expr package uses a specific syntax. In this document, you can find all supported
 syntaxes.
 
