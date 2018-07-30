@@ -54,8 +54,7 @@ result, err := expr.Eval("var.Upper(hi())", data)
 This _result_ variable will be set to `HELLO`.
 
 
-Working with Arrays
--------------------
+## Working with Arrays
 
 If you pass an array into an expression, use the `[]` syntax to access values:
 
@@ -184,7 +183,7 @@ result, err := expr.Eval(`user.Group in ["human_resources", "marketing"]`, data)
 
 This _result_ variable will be set to `true`.
 
-## Numeric Operators
+### Numeric Operators
 
 * `..` (range)
 
@@ -212,3 +211,15 @@ This will evaluate to `true`, because `user.Age` is in the range from `18` to `4
 
 * `foo ? 'yes' : 'no'`
 * `foo ?: 'no'` (equal to `foo ? foo : 'no'`)
+
+## Builtin functions
+
+* `len` (length of array or string)
+
+For example:
+
+```go
+result, err := expr.Eval(`len([1, 2, 3]) == len("foo")`, nil)
+```
+
+This _result_ variable will be set to `true`.
