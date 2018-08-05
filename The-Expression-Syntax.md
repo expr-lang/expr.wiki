@@ -19,54 +19,30 @@ access properties.
 
 Public properties on structs can be accessed by using the `.` syntax:
 
-```go
-foo := struct{ Foo string }{"Bar"}
-data := map[string]interface{}{
-    "var": foo,
-}
-
-result, err := expr.Eval("var.Foo", data)
-fmt.Print(result)
 ```
-
-This will print out `bar`.
+Foo.Bar.Baz
+```
 
 ## Working with Functions
 
-You can also use pass functions in the expression
+You can also use pass functions into the expression and call them using C syntax.
 
-```go
-sub := map[string]interface{}{
-    "Upper": func(in string) string {
-        return strings.ToUpper(in)
-    },
-}
-data := map[string]interface{}{
-    "var": sub,
-    "hi": func() string {
-        return "hello"
-    },
-}
-
-result, err := expr.Eval("var.Upper(hi())", data)
+```
+Upper("text")
 ```
 
-This _result_ variable will be set to `HELLO`.
+Result will be set to `HELLO`. 
+
+Note: `Upper` function doesn't present in package by default. 
 
 
 ## Working with Arrays
 
 If you pass an array into an expression, use the `[]` syntax to access values:
 
-```go
-data := map[string]interface{}{
-    "array": []int{0, 1, 42},
-}
-
-result, err := expr.Eval("array[2]", data)
 ```
-
-This _result_ variable will be set to `42`.
+array[2]
+```
 
 ## Supported Operators
 
@@ -81,21 +57,13 @@ The package comes with a lot of operators:
 * `%` (modulus)
 * `**` (pow)
 
-For example:
+Example:
 
-```go
-data := map[string]interface{}{
-    "life": 10,
-    "universe": 10,
-    "everything", 22,
-}
-
-result, err := expr.Eval("life + universe + everything", data)
+```
+life + universe + everything
 ```
 
-This _result_ variable will be set to `42`.
-
-> Note what result will be `float64` as all binary operators what works with numbers cast to `float64` automatically. 
+> Note what result will be `float64` as all binary operators what works with numbers, cast to `float64` automatically. 
 
 ### Bitwise Operators
 
@@ -111,7 +79,7 @@ This _result_ variable will be set to `42`.
 * `>` (greater than)
 * `<=` (less than or equal to)
 * `>=` (greater than or equal to)
-* ``matches`` (regex match)
+* `matches` (regex match)
 
 To test if a string does *not* match a regex, use the logical `not` operator in combination with the `matches` operator:
 
@@ -127,85 +95,50 @@ You must use parenthesis because the unary operator `not` has precedence over th
 * `and` or `&&`
 * `or` or `||`
 
-For example:
+Example:
 
-```go
-data := map[string]interface{}{
-    "life": 10,
-    "universe": 10,
-    "everything", 22,
-}
-
-result, err := expr.Eval("life < universe or life < everything", data)
 ```
-
-This _result_ variable will be set to `true`.
+life < universe or life < everything
+```
 
 ### String Operators
 
 * `~` (concatenation)
 
-For example:
+Example:
 
 ```go
-data := map[string]interface{}{
-    "firstName": "Arthur",
-    "lastName": "Dent",
-}
-
-result, err := expr.Eval("firstName ~ ' ' ~ lastName", data)
+'Arthur' ~ ' ' ~ 'Dent'
 ```
 
-This _result_ variable will be set to `Arthur Dent`.
+Result will be set to `Arthur Dent`.
 
 ### Array Operators
 
 * `in` (contain)
 * `not in` (does not contain)
 
-For example:
+Example:
 
-```go
-struct User {
-    Group string
-}
-
-user := User{
-    Group: "human_resources",
-}
-
-data := map[string]interface{}{
-    "user": user,
-}
-
-result, err := expr.Eval(`user.Group in ["human_resources", "marketing"]`, data)
 ```
-
-This _result_ variable will be set to `true`.
+User.Group in ["human_resources", "marketing"]
+```
 
 ### Numeric Operators
 
 * `..` (range)
 
-For example:
+Example:
 
-```go
-struct User {
-    Age float64
-}
-
-user := User{
-    Age: 34,
-}
-
-data := map[string]interface{}{
-    "user": user,
-}
-
-result, err := expr.Eval(`user.Age in 18..45`, data)
+```
+User.Age in 18..45
 ```
 
-This will evaluate to `true`, because `user.Age` is in the range from `18` to `45`.
+The range is inclusive:
+
+```
+1..3 == [1, 2, 3]
+```
 
 ### Ternary Operators
 
@@ -216,10 +149,10 @@ This will evaluate to `true`, because `user.Age` is in the range from `18` to `4
 
 * `len` (length of array or string)
 
-For example:
+Example:
 
-```go
-result, err := expr.Eval(`len([1, 2, 3]) == len("foo")`, nil)
+```
+len([1, 2, 3]) == len("foo")
 ```
 
-This _result_ variable will be set to `true`.
+Result will be set to `true`.
