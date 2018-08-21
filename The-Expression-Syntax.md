@@ -113,7 +113,7 @@ Example:
 
 Result will be set to `Arthur Dent`.
 
-### Array Operators
+### Membership Operators
 
 * `in` (contain)
 * `not in` (does not contain)
@@ -122,6 +122,10 @@ Example:
 
 ```
 User.Group in ["human_resources", "marketing"]
+```
+
+```
+"foo" in {foo: 1, bar: 2}
 ```
 
 ### Numeric Operators
