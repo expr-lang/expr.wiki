@@ -1,9 +1,9 @@
 ```
-Benchmark_expr-8   	 1000000	      1819 ns/op
-Benchmark_otto-8   	  300000	      4594 ns/op
-Benchmark_goja-8   	  200000	      8557 ns/op
+Benchmark_expr-8   	 1000000	      1677 ns/op
+Benchmark_otto-8   	  300000	      4950 ns/op
+Benchmark_goja-8   	  200000	      8647 ns/op
 ```
 
 You can run benchmarks locally by `go test -bench=.` command.
 
-* [bench_test.go](https://github.com/antonmedv/expr/blob/master/bench_test.go)
+* [bench_test.go](https://gist.github.com/antonmedv/2a7ccbc59406936d5f29c1e615c4ed0b)
